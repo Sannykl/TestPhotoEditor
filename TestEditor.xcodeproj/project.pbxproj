@@ -29,6 +29,23 @@
 		4232582A3036DF4A0039DBD0 /* TestEditorUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TestEditorUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		423258813036F35A0039DBD0 /* Exceptions for "TestEditorUITests" folder in "TestEditor" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Assets.xcassets,
+			);
+			target = 423258123036DF480039DBD0 /* TestEditor */;
+		};
+		423258823036F35A0039DBD0 /* Exceptions for "TestEditorUITests" folder in "TestEditorUITests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Assets.xcassets,
+			);
+			target = 423258293036DF4A0039DBD0 /* TestEditorUITests */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		423258153036DF480039DBD0 /* TestEditor */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
@@ -42,6 +59,10 @@
 		};
 		4232582D3036DF4A0039DBD0 /* TestEditorUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				423258813036F35A0039DBD0 /* Exceptions for "TestEditorUITests" folder in "TestEditor" target */,
+				423258823036F35A0039DBD0 /* Exceptions for "TestEditorUITests" folder in "TestEditorUITests" target */,
+			);
 			path = TestEditorUITests;
 			sourceTree = "<group>";
 		};
@@ -400,6 +421,8 @@
 				DEVELOPMENT_TEAM = 5P32YRPHJK;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Save your edited photos to your photo library.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Choose photos to edit and show your previous edits.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -432,6 +455,8 @@
 				DEVELOPMENT_TEAM = 5P32YRPHJK;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Save your edited photos to your photo library.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Choose photos to edit and show your previous edits.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

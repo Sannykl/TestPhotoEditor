@@ -1,6 +1,6 @@
 //
 //  TestEditorUITests.swift
-//  TestEditorUITests
+//  TestEditor
 //
 //  Created by Sasha Klovak on 20.08.2026.
 //

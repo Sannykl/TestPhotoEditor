@@ -9,9 +9,15 @@ import SwiftUI
 
 @main
 struct TestEditorApp: App {
+    private let container: DIContainer
+
+    init() {
+        container = DIContainer.live()
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainView(viewModel: container.mainViewModel)
         }
     }
 }
