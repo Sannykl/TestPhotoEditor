@@ -6,14 +6,13 @@
 //
 
 import Observation
-import PhotosUI
-import SwiftUI
+import Foundation
 
 @MainActor
 @Observable
 final class MainViewModel {
     private(set) var screen: MainScreenState = .library
-    private(set) var isLoadingLibrary = false
+    private(set) var isImportingPhoto = false
     var isPhotoPickerPresented = false
     var alert: MainAlertState?
 
@@ -26,19 +25,20 @@ final class MainViewModel {
     }
 
     func uploadTapped() async {
-        guard !isLoadingLibrary else { return }
-        isLoadingLibrary = true
-        defer { isLoadingLibrary = false }
         await manager.prepareForPhotoPicker()
         isPhotoPickerPresented = true
     }
 
-    func photoPickerDidSelect(_ item: PhotosPickerItem?) async {
+    func photoPickerDidSelect(_ selection: PhotoPickerSelection?) async {
         isPhotoPickerPresented = false
-        guard let item else { return }
+        guard let selection else { return }
+
+        isImportingPhoto = true
+        defer { isImportingPhoto = false }
+
         do {
             screen = .editor(
-                try await manager.beginEditing(PhotoPickerSelection(item: item))
+                try await manager.beginEditing(selection)
             )
         } catch {
             present(error, title: "Unable to Open Photo")

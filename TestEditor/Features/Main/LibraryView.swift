@@ -9,7 +9,7 @@ import SwiftUI
 
 struct LibraryView: View {
 
-    let isUploading: Bool
+    let isImporting: Bool
     let onUpload: () -> Void
     
     var body: some View {
@@ -21,35 +21,39 @@ struct LibraryView: View {
             Spacer()
             
             Button(action: onUpload) {
-                Label("Choose Image", systemImage: "photo.badge.plus")
-                    .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(isUploading ? Color.darkGrayColor.opacity(0.2) : Color.darkGrayColor)
-                    .padding(20)
-                    .background(Color.grayColor)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
-                    .overlay {
-                          RoundedRectangle(cornerRadius: 10)
-                              .strokeBorder(
-                                  LinearGradient(
-                                      colors: [
-                                          .lightGrayColor,
-                                          .grayColor
-                                      ],
-                                      startPoint: .top,
-                                      endPoint: .bottom
-                                  ),
-                                  lineWidth: 2
-                              )
-                      }
-            }
-            .disabled(isUploading)
-            .overlay {
-                if isUploading {
-                    ProgressView()
-                        .foregroundStyle(Color.darkGrayColor)
-                        .controlSize(.regular)
+                Group {
+                    if isImporting {
+                        HStack {
+                            ProgressView()
+                                .foregroundStyle(Color.darkGrayColor)
+                                .controlSize(.regular)
+                            Text("Importing...")
+                        }
+                    } else {
+                        Label("Choose Image", systemImage: "photo.badge.plus")
+                            .padding(20)
+                            .background(Color.grayColor)
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                            .overlay {
+                                RoundedRectangle(cornerRadius: 10)
+                                    .strokeBorder(
+                                        LinearGradient(
+                                            colors: [
+                                                .lightGrayColor,
+                                                .grayColor
+                                            ],
+                                            startPoint: .top,
+                                            endPoint: .bottom
+                                        ),
+                                        lineWidth: 2
+                                    )
+                            }
+                    }
                 }
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(Color.darkGrayColor)
             }
+            .disabled(isImporting)
 
             Spacer()
         }
@@ -59,8 +63,7 @@ struct LibraryView: View {
 }
 
 #Preview("Library") {
-    LibraryView(isUploading: true) {
+    LibraryView(isImporting: true) {
         
     }
 }
-

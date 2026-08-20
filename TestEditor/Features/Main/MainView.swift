@@ -22,7 +22,7 @@ struct MainView: View {
         Group {
             switch viewModel.screen {
             case .library:
-                LibraryView(isUploading: viewModel.isLoadingLibrary) {
+                LibraryView(isImporting: viewModel.isImportingPhoto) {
                     Task { await viewModel.uploadTapped() }
                 }
 
@@ -45,7 +45,7 @@ struct MainView: View {
             guard let item else { return }
             
             Task {
-                await viewModel.photoPickerDidSelect(item)
+                await viewModel.photoPickerDidSelect(PhotoPickerSelection(item: item))
                 selectedPhoto = nil
             }
         }
